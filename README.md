@@ -21,7 +21,7 @@
 - Списки данных (ЛЗ 10): поиск, фильтры, сортировка по колонкам и пагинация для слотов и записей, индексы. Подробности в [docs/LAB10.md](docs/LAB10.md).
 - Клиентская интерактивность (ЛЗ 11): списки, удаление и проверка записи через fetch/AJAX без перезагрузки страницы. Подробности в [docs/LAB11.md](docs/LAB11.md).
 - Безопасность (ЛЗ 12): анализ уязвимостей и защитные механизмы Django (XSS, SQL Injection, CSRF, доступ, CSP). Подробности в [docs/LAB12.md](docs/LAB12.md).
-- 158 автотестов.
+- 187 автотестов, покрытие кода 96%.
 
 ## Запуск (Windows, PowerShell)
 
@@ -44,6 +44,27 @@ python manage.py runserver
 (Только для демонстрации. Секретный ключ берётся из переменной окружения `DJANGO_SECRET_KEY`.)
 
 Тесты: `python manage.py test`
+
+## Тесты
+
+Запуск всех тестов одной командой: `python manage.py test`
+
+Отчёт о покрытии:
+
+```powershell
+coverage run manage.py test
+coverage report
+```
+
+Для сценарных тестов один раз: `pip install playwright` и `playwright install chromium` (без Playwright они пропускаются).
+
+Виды тестов:
+
+- **Unit**: `ModelTests`, `FormTests` (main/tests.py)
+- **Integration**: `ViewTests`, test_lists, test_security (Client + БД)
+- **Scenario (e2e)**: main/test_scenarios.py (браузер Playwright)
+
+Результат: 187 тестов, покрытие 96%.
 
 ## Структура проекта
 

@@ -6,3 +6,7 @@ db.sqlite3
 db.backup.sqlite3
 .env
 *.log
+_to_delete/
+db.before_demo_records.sqlite3
+htmlcov/
+.coverage
